@@ -1,7 +1,7 @@
 <idea-plugin>
   <id>com.warm-burnout.theme</id>
   <name>Warm Burnout</name>
-  <version>1.8.0</version>
+  <version>1.9.0</version>
   <vendor url="https://github.com/felipefdl">Felipe Lima</vendor>
   <description><![CDATA[
     <p>The theme for developers who are already burned out but still have deadlines.</p>
@@ -18,6 +18,7 @@
     non-color cues for code structure when the warm palette starts to blur together.</p>
   ]]></description>
   <change-notes><![CDATA[
+    <p>1.9.0: Suite gains Xresources, Base16 and Moshi ports, plus lualine themes for Neovim. Zed stops italicizing struct fields, and Emacs and VS Code get highlights you can see. JetBrains unchanged from 1.7.0; bumped to track the suite.</p>
     <p>1.8.0: Suite gains three platforms (Bat, WezTerm, OpenCode) and a Home Assistant migration to the 2026.5 webawesome stack. VS Code patches an italic bleed from the entity.name catch-all into function and other sub-scopes. JetBrains unchanged from 1.7.0; bumped to track the suite.</p>
     <p>1.7.0: Codegen rebuild with full language coverage across the editor scheme. Classic non-Islands variants restored alongside the Islands themes. Synced with the rest of the suite (matches the v1.7.0 GitHub release).</p>
     <p>1.0.2: Dropped classic variants. Islands themes only. Fixed toolbar borders and project gradient.</p>
