@@ -52,7 +52,7 @@ The light theme uses `#F5EDE0`, a warm sepia cream, not white. It is 14.6% less 
 | Comments | `#544c40` | 7.3:1 | *italic* |
 | Errors | `#b03434` | 5.3:1 | normal |
 
-All 15 syntax tokens pass AA. No exceptions.
+All syntax tokens pass AA. No exceptions.
 
 ## How It Works
 
@@ -94,9 +94,10 @@ Inspired by materials that age well. Unlike your eyes.
 | Dusty mauve | `#d4a8b8` | `#7e4060` | Numbers, constants |
 | Coral | `#ec9878` | `#883850` | Member variables |
 | Warm stone | `#b4a89c` | `#544c40` | Comments |
-| Aged brass | `#deb074` | `#74501c` | CSS properties |
 | Steel patina | `#90aec0` | `#285464` | Types, classes |
 | Gold | `#e6c08a` | `#7a5a1c` | Decorators |
+
+Zed uses the same `property` capture for CSS properties and struct fields, so both get the member variable style.
 
 ## Languages Tested
 
@@ -125,6 +126,8 @@ Then switch themes via `Cmd+Shift+P` and typing "theme" to select **Warm Burnout
 - [Warp](https://github.com/felipefdl/warm-burnout/tree/main/warp)
 - [WezTerm](https://github.com/felipefdl/warm-burnout/tree/main/wezterm)
 - [Alacritty](https://github.com/felipefdl/warm-burnout/tree/main/alacritty)
+- [Xresources (xterm, URxvt)](https://github.com/felipefdl/warm-burnout/tree/main/xresources)
+- [Base16](https://github.com/felipefdl/warm-burnout/tree/main/base16)
 - [Moshi](https://github.com/felipefdl/warm-burnout/tree/main/moshi)
 - [tmux](https://github.com/felipefdl/warm-burnout/tree/main/tmux)
 - [Zellij](https://github.com/felipefdl/warm-burnout/tree/main/zellij)
