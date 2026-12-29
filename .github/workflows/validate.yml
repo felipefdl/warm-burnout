@@ -11,7 +11,7 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - uses: dtolnay/rust-toolchain@stable
         with:
@@ -33,7 +33,7 @@ jobs:
         # --force re-places the binary even when rust-cache restored the
         # binstall metadata (otherwise binstall short-circuits and the
         # binary itself is missing from $CARGO_HOME/bin).
-        run: cargo binstall rumdl --version 0.1.84 --no-confirm --force
+        run: cargo binstall rumdl --version 0.4.4 --no-confirm --force
 
       - name: Check Markdown
         run: |
@@ -41,7 +41,7 @@ jobs:
           git diff --exit-code
           rumdl check .
 
-      - uses: extractions/setup-just@v3
+      - uses: extractions/setup-just@v4
 
       - name: Generate JetBrains theme files
         run: just jetbrains-build

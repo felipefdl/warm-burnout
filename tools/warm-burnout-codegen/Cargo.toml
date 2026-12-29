@@ -9,4 +9,4 @@ anyhow = "1"
 clap = { version = "4", features = ["derive"] }
 serde = { version = "1", features = ["derive"] }
 serde_norway = "0.9"
-tera = "1"
+tera = "2"

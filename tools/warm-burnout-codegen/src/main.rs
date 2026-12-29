@@ -52,12 +52,12 @@ fn main() -> Result<()> {
 
   let palette_text =
     fs::read_to_string(&cli.palette).with_context(|| format!("reading palette {}", cli.palette.display()))?;
-  let palette: Palette =
+  let mut palette: Palette =
     serde_norway::from_str(&palette_text).with_context(|| format!("parsing palette {}", cli.palette.display()))?;
 
   let flavor = palette
     .flavors
-    .get(&cli.variant)
+    .remove(&cli.variant)
     .with_context(|| format!("variant '{}' not present in palette", cli.variant))?;
 
   let islands = match cli.shell.as_str() {
@@ -73,8 +73,8 @@ fn main() -> Result<()> {
   ctx.insert("shell", &cli.shell);
   ctx.insert("islands", &islands);
   ctx.insert("classic", &!islands);
-  for (token, hex) in &flavor.colors {
-    let normalized = normalize_hex(hex)
+  for (token, hex) in flavor.colors {
+    let normalized = normalize_hex(&hex)
       .with_context(|| format!("flavor '{}' token '{}' has invalid hex '{}'", cli.variant, token, hex))?;
     ctx.insert(token, &Color { hex: normalized });
   }
