@@ -136,6 +136,8 @@ Inspired by materials that age well. Unlike your eyes.
 | Warp | Available | [`warp/`](warp/) |
 | WezTerm | Available | [`wezterm/`](wezterm/) |
 | Alacritty | Available | [`alacritty/`](alacritty/) |
+| Xresources (xterm, URxvt) | Available | [`xresources/`](xresources/) |
+| Base16 | Available | [`base16/`](base16/) |
 | Moshi | Available | [`moshi/`](moshi/) |
 | tmux | Available | [`tmux/`](tmux/) |
 | Zellij | Available | [`zellij/`](zellij/) |

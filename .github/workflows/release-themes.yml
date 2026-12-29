@@ -141,6 +141,20 @@ jobs:
             warm-burnout-dark.toml \
             warm-burnout-light.toml
 
+      - name: Package Xresources
+        run: |
+          cd xresources
+          zip -j ../warm-burnout-xresources.zip \
+            warm-burnout-dark.Xresources \
+            warm-burnout-light.Xresources
+
+      - name: Package Base16
+        run: |
+          cd base16
+          zip -j ../warm-burnout-base16.zip \
+            warm-burnout-dark.yaml \
+            warm-burnout-light.yaml
+
       - name: Package Moshi
         run: |
           cd moshi
@@ -223,6 +237,8 @@ jobs:
             warm-burnout-warp.zip
             warm-burnout-wezterm.zip
             warm-burnout-alacritty.zip
+            warm-burnout-xresources.zip
+            warm-burnout-base16.zip
             warm-burnout-moshi.zip
             warm-burnout-tmux.zip
             warm-burnout-zellij.zip

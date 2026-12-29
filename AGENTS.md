@@ -47,6 +47,8 @@ warm-burnout/
     warp.rs                   # Warp theme validation tests
     wezterm.rs                # WezTerm theme validation tests
     alacritty.rs              # Alacritty theme validation tests
+    xresources.rs             # Xresources theme validation tests
+    base16.rs                 # Base16 scheme validation tests
     moshi.rs                  # Moshi theme validation tests
     tmux.rs                   # tmux theme validation tests
     zellij.rs                 # Zellij theme validation tests
@@ -176,6 +178,16 @@ warm-burnout/
     AGENTS.md                 # Alacritty-specific agent rules
     warm-burnout-dark.toml    # Dark variant (TOML, importable)
     warm-burnout-light.toml   # Light variant
+  xresources/                 # X resources for xterm and other X clients
+    README.md                 # Xresources install instructions
+    AGENTS.md                 # Xresources-specific agent rules
+    warm-burnout-dark.Xresources   # Dark variant
+    warm-burnout-light.Xresources  # Light variant
+  base16/                     # Tinted Theming Base16 schemes
+    README.md                 # Base16 install instructions
+    AGENTS.md                 # Base16 slot mapping
+    warm-burnout-dark.yaml    # Dark variant
+    warm-burnout-light.yaml   # Light variant
   moshi/                      # Moshi mobile terminal theme (getmoshi.app)
     README.md                 # Moshi install instructions
     AGENTS.md                 # Moshi-specific agent rules
