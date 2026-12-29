@@ -91,7 +91,7 @@
    `(menu ((t (:foreground ,fg :background ,bg-dim))))
    `(tty-menu-enabled-face ((t (:foreground ,fg :background ,bg-dim))))
    `(tty-menu-disabled-face ((t (:foreground ,fg-dim :background ,bg-dim))))
-   `(tty-menu-selected-face ((t (:foreground ,fg :background ,bg-highlight :weight bold))))
+   `(tty-menu-selected-face ((t (:foreground ,fg :background ,bg-search :weight bold))))
 
    ;; --- Completions ---
    `(completions-common-part ((t (:foreground ,func))))
@@ -173,17 +173,17 @@
 
    ;; --- Company / Corfu ---
    `(company-tooltip ((t (:foreground ,fg :background ,bg-float))))
-   `(company-tooltip-selection ((t (:background ,bg-highlight))))
+   `(company-tooltip-selection ((t (:foreground ,fg :background ,bg-search))))
    `(company-tooltip-common ((t (:foreground ,func :weight bold))))
    `(company-tooltip-annotation ((t (:foreground ,fg-dim))))
    `(company-scrollbar-bg ((t (:background ,bg-float))))
    `(company-scrollbar-fg ((t (:background ,fg-gutter))))
    `(corfu-default ((t (:foreground ,fg :background ,bg-float))))
-   `(corfu-current ((t (:background ,bg-highlight))))
+   `(corfu-current ((t (:foreground ,fg :background ,bg-search))))
    `(corfu-bar ((t (:background ,fg-gutter))))
 
    ;; --- Vertico / Consult / Marginalia ---
-   `(vertico-current ((t (:background ,bg-highlight))))
+   `(vertico-current ((t (:foreground ,fg :background ,bg-search))))
    `(consult-preview-match ((t (:background ,bg-search))))
    `(marginalia-documentation ((t (:foreground ,fg-dim :slant italic))))
    `(marginalia-key ((t (:foreground ,keyword))))

@@ -29,6 +29,7 @@
     (bg-search    . "#4c4126")
 
     (fg           . "#bfbdb6")
+    (fg-selected  . "#F5EDE0")
     (fg-dim       . "#ada69c")
     (fg-gutter    . "#a59f96")
 

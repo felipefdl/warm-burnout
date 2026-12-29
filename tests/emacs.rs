@@ -1,6 +1,6 @@
 mod common;
 
-use common::{emacs_palette_color, extract_hex_colors, is_valid_hex};
+use common::{contrast_ratio, emacs_palette_color, extract_hex_colors, is_valid_hex};
 
 const DARK: &str = include_str!("../emacs/warm-burnout-dark-theme.el");
 const LIGHT: &str = include_str!("../emacs/warm-burnout-light-theme.el");
