@@ -1,6 +1,6 @@
 mod common;
 
-use common::{hex_to_lower, is_valid_hex};
+use common::{contrast_ratio, hex_to_lower, is_valid_hex};
 use serde_json::Value as JsonValue;
 
 const DARK: &str = include_str!("../vscode/themes/warm-burnout-dark.json");
@@ -15,6 +15,15 @@ fn get_color<'a>(theme: &'a JsonValue, key: &str) -> &'a str {
   theme["colors"][key]
     .as_str()
     .unwrap_or_else(|| panic!("missing color key: {key}"))
+}
+
+fn blend_highlight(overlay: &str, background: &str) -> String {
+  let byte = |hex: &str, i| u32::from_str_radix(&hex[i..i + 2], 16).unwrap();
+  assert_eq!(overlay.len(), 9, "terminal matches need transparency: {overlay}");
+  let alpha = byte(overlay, 7);
+  assert!(alpha < 255, "opaque terminal match: {overlay}");
+  let channel = |i| (byte(overlay, i) * alpha + byte(background, i) * (255 - alpha) + 127) / 255;
+  format!("#{:02x}{:02x}{:02x}", channel(1), channel(3), channel(5))
 }
 
 #[test]
