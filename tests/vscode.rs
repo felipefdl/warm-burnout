@@ -27,6 +27,28 @@ fn blend_highlight(overlay: &str, background: &str) -> String {
 }
 
 #[test]
+fn terminal_find_matches_stand_out_and_remain_readable() {
+  for (variant, src, minimum) in [("dark", DARK, 7.0), ("light", LIGHT, 4.5)] {
+    let theme = parse_theme(src);
+    let bg = get_color(&theme, "terminal.background");
+    let fg = get_color(&theme, "terminal.foreground");
+    for key in ["terminal.findMatch", "terminal.findMatchHighlight"] {
+      let fill = blend_highlight(get_color(&theme, &format!("{key}Background")), bg);
+      let border = get_color(&theme, &format!("{key}Border"));
+      let visibility = contrast_ratio(&fill, bg);
+      let text = contrast_ratio(fg, &fill);
+      let outline = contrast_ratio(border, &fill);
+      assert!(
+        visibility >= 1.35,
+        "{variant} {key} against terminal: {visibility:.2}:1"
+      );
+      assert!(text >= minimum, "{variant} {key} text: {text:.2}:1");
+      assert!(outline >= 3.0, "{variant} {key} border: {outline:.2}:1");
+    }
+  }
+}
+
+#[test]
 fn dark_is_valid_json() {
   parse_theme(DARK);
 }

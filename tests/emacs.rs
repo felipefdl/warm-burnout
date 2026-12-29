@@ -7,6 +7,39 @@ const LIGHT: &str = include_str!("../emacs/warm-burnout-light-theme.el");
 const SHARED: &str = include_str!("../emacs/warm-burnout.el");
 
 #[test]
+fn selected_candidates_stand_out_and_remain_readable() {
+  for (variant, src, minimum) in [("dark", DARK, 7.0), ("light", LIGHT, 4.5)] {
+    for (face, surface) in [
+      ("vertico-current", "bg"),
+      ("tty-menu-selected-face", "bg-dim"),
+      ("company-tooltip-selection", "bg-float"),
+      ("corfu-current", "bg-float"),
+    ] {
+      let prefix = format!("`({face} ");
+      let spec = src
+        .lines()
+        .find(|line| line.trim_start().starts_with(&prefix))
+        .unwrap_or_else(|| panic!("{variant}: missing {face}"));
+      let color = |attribute: &str| {
+        let (_, value) = spec
+          .split_once(attribute)
+          .unwrap_or_else(|| panic!("{face}: missing {attribute}"));
+        let key = value.split([' ', ')']).next().unwrap();
+        emacs_palette_color(SHARED, variant, key)
+      };
+      let bg = color(":background ,");
+      let visibility = contrast_ratio(&bg, &emacs_palette_color(SHARED, variant, surface));
+      let text = contrast_ratio(&color(":foreground ,"), &bg);
+      assert!(
+        visibility >= 1.3,
+        "{variant} {face} against {surface}: {visibility:.2}:1"
+      );
+      assert!(text >= minimum, "{variant} {face} text: {text:.2}:1");
+    }
+  }
+}
+
+#[test]
 fn dark_all_hex_colors_valid() {
   for (line, hex) in extract_hex_colors(DARK) {
     assert!(is_valid_hex(hex), "line {line}: invalid hex: {hex}");
